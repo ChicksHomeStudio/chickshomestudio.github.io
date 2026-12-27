@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chick' s Home Studio — скачать APK</title>
+<style>
+  :root{
+    --bg:#15181d; --panel:#1e232b; --panel2:#242a34; --line:#333c48;
+    --text:#e8edf2; --muted:#9aa7b4; --accent:#f2c230; --accent-dark:#c99c14; --ok:#5fc27e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "PT Sans",Arial,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);background:rgba(21,24,29,.92);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+  header .wrap{display:flex;align-items:center;gap:12px;height:60px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:18px;text-decoration:none;color:var(--text)}
+  .logo svg{width:28px;height:28px}
+  nav{margin-left:auto;display:flex;gap:18px}
+  nav a{color:var(--muted);text-decoration:none;font-size:15px}
+  nav a:hover{color:var(--text)}
+  nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:56px 0 40px}
+  .kicker{color:var(--accent);font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+  h1{font-size:42px;line-height:1.15;margin:8px 0 14px}
+  .lead{color:var(--muted);font-size:18px;max-width:44ch}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#171413;border:none;
+       font:inherit;font-weight:bold;font-size:17px;padding:14px 26px;border-radius:10px;cursor:pointer;
+       text-decoration:none;transition:transform .15s,background .15s}
+  .btn:hover{background:#ffd34d;transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent-dark)}
+  .btn.ghost:hover{background:rgba(242,194,48,.12)}
+  .meta{color:var(--muted);font-size:14px;margin-top:10px}
+  .art{aspect-ratio:1/1;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+  .art svg{width:100%;height:100%;display:block}
+  section{padding:34px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card .num{font-size:32px;font-weight:bold;color:var(--accent)}
+  .card .lbl{color:var(--muted);font-size:14px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;max-width:620px}
+  textarea{width:100%;min-height:90px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+           color:var(--text);font:inherit;padding:10px;resize:vertical}
+  textarea:focus-visible{outline:2px solid var(--accent)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .saved{color:var(--ok);font-size:14px;min-height:1.4em}
+  #result{color:var(--muted);font-size:14px;margin-top:10px;min-height:1.4em}
+  .changelog{list-style:none;margin:0;padding:0}
+  .changelog li{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .changelog .ver{flex:0 0 64px;font-weight:bold;color:var(--accent)}
+  .changelog .what{color:var(--muted)}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:22px 0 34px}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+  .reveal.on{opacity:1;transform:none}
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding-top:36px}
+    h1{font-size:32px}
+    .cards{grid-template-columns:1fr 1fr}
+    nav{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="На главную">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="5" fill="#f2c230"/><rect x="10" y="10" width="12" height="12" rx="3" fill="#15181d"/></svg>
+      <span id="logoTitle">Моя игра</span>
+    </a>
+    <nav>
+      <a href="#activity">Активность</a>
+      <a href="#updates">Обновления</a>
+      <a href="#download-sec">Скачать</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <div class="hero">
+      <div>
+        <div class="kicker">Инди-проект · Android</div>
+        <h1 id="gameTitle">Моя игра</h1>
+        <p class="lead" id="gameDesc">Песочница с открытым миром: строй, ломай, экспериментируй. Версия для Android, бесплатно.</p>
+        <p><a class="btn" id="downloadBtn" href="#" download>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4" stroke="#171413" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="#171413" stroke-width="2.2" stroke-linecap="round"/></svg>
+          Скачать APK
+        </a></p>
+        <p class="meta">Версия <span id="verText">1.0</span> · APK · бесплатно</p>
+        <div id="result" role="status"></div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#1e232b"/>
+          <g>
+            <polygon points="80,250 130,225 180,250 130,275" fill="#5fc27e"/>
+            <polygon points="80,250 130,275 130,310 80,285" fill="#2f6b41"/>
+            <polygon points="130,275 180,250 180,285 130,310" fill="#255733"/>
+            <polygon points="160,215 210,190 260,215 210,240" fill="#5fc27e"/>
+            <polygon points="160,215 210,240 210,272 160,247" fill="#2f6b41"/>
+            <polygon points="210,240 260,215 260,247 210,272" fill="#255733"/>
+            <polygon points="250,270 300,245 350,270 300,295" fill="#5fc27e"/>
+            <polygon points="250,270 300,295 300,330 250,305" fill="#2f6b41"/>
+            <polygon points="300,295 350,270 350,305 300,330" fill="#255733"/>
+          </g>
+          <g>
+            <polygon points="150,190 205,172 250,192 196,211" fill="#f2c230"/>
+            <polygon points="150,190 196,211 196,248 150,226" fill="#c99c14"/>
+            <polygon points="196,211 250,192 250,228 196,248" fill="#8f6f0d"/>
+          </g>
+          <circle cx="322" cy="92" r="20" fill="#f2c230" opacity=".9"/>
+          <g stroke="#333c48" stroke-width="1">
+            <line x1="20" y1="60" x2="60" y2="60"/><line x1="340" y1="150" x2="380" y2="150"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <section id="activity" class="reveal">
+      <h2>Активность</h2>
+      <p class="sub">Панель помнит твои визиты и заметки. Данные хранятся в браузере на этом устройстве — на других телефонах они не появятся.</p>
+      <div class="cards">
+        <div class="card"><div class="num" id="visitsNum">0</div><div class="lbl">моих визитов на страницу</div></div>
+        <div class="card"><div class="num" id="lastVisit">—</div><div class="lbl">предыдущий визит</div></div>
+        <div class="card"><div class="num" id="dlNum">0</div><div class="lbl">нажатий «Скачать»</div></div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <label for="notes" style="color:var(--muted);font-size:14px;display:block;margin-bottom:6px">Заметки (сохраняются автоматически)</label>
+        <textarea id="notes" placeholder="Например: что доделать в игре…"></textarea>
+        <div class="row">
+          <span class="saved" id="savedMsg" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates" class="reveal">
+      <h2>Обновления</h2>
+      <p class="sub">Что нового в каждой версии.</p>
+      <ul class="changelog" id="changelog"></ul>
+    </section>
+
+    <section id="download-sec" class="reveal">
+      <h2>Скачать</h2>
+      <p class="sub">Установка: скачай APK и открой его. Если Android спросит про установку из неизвестных источников — разреши для своего браузера.</p>
+      <p><a class="btn ghost" id="downloadBtn2" href="#" download>Скачать APK</a></p>
+    </section>
+
+    <footer>Сделано с любовью к low-poly · <span id="yearNow"></span></footer>
+  </div>
+</main>
+
+<script>
+// ===== НАСТРОЙКИ: меняй только здесь =====
+const CONFIG = {
+  title: "PolyMore Sandbox",
+  description: "Игра “PolyMore Sandbox” погрузит вас в безграничные возможности физики и геймплея. Игра предлагает транспортные средства и большое количество объектов для строительства. В будущем будут внесены серьезные улучшения в игровой процесс и саму игру!",
+  version: "1.0",
+  downloadLink: "https://github.com/ChicksHomeStudio/PolyMore-Sandbox-Version-0.603-Alpha-Test/issues/1#issue-7319549151",            // <-- вставь сюда ссылку на APK (например, с GitHub Releases)
+  changelog: [
+    {ver: "0.603", what: "Первый альфа тест игры и множество ее улучшений."}
+  ]
+};
+// =========================================
+
+document.getElementById('gameTitle').textContent = CONFIG.title;
+document.getElementById('logoTitle').textContent = CONFIG.title;
+document.getElementById('gameDesc').textContent = CONFIG.description;
+document.getElementById('verText').textContent = CONFIG.version;
+document.title = CONFIG.title + ' — скачать APK';
+document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+const chUl = document.getElementById('changelog');
+CONFIG.changelog.forEach(item => {
+  const li = document.createElement('li');
+  const ver = document.createElement('span');
+  ver.className = 'ver'; ver.textContent = item.ver;
+  const what = document.createElement('span');
+  what.className = 'what'; what.textContent = item.what;
+  li.append(ver, what); chUl.appendChild(li);
+});
+
+// --- активность в localStorage ---
+const KEY = 'gamepage_stats_v1';
+let stats;
+try { stats = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { stats = {}; }
+const prev = stats.lastVisit || null;
+stats.visits = (stats.visits || 0) + 1;
+stats.lastVisit = new Date().toLocaleString('ru-RU');
+localStorage.setItem(KEY, JSON.stringify(stats));
+
+document.getElementById('visitsNum').textContent = stats.visits - 1;
+document.getElementById('lastVisit').textContent = prev ? prev : 'первый визит';
+document.getElementById('dlNum').textContent = stats.downloads || 0;
+
+// заметки
+const notesEl = document.getElementById('notes');
+notesEl.value = stats.notes || '';
+let savedTimer = null;
+notesEl.addEventListener('input', () => {
+  clearTimeout(savedTimer);
+  savedTimer = setTimeout(() => {
+    stats.notes = notesEl.value;
+    localStorage.setItem(KEY, JSON.stringify(stats));
+    const msg = document.getElementById('savedMsg');
+    msg.textContent = 'Сохранено ✓';
+    setTimeout(() => { msg.textContent = ''; }, 1500);
+  }, 600);
+});
+
+// --- кнопка скачивания ---
+const result = document.getElementById('result');
+function handleDownload(e, btn) {
+  if (!CONFIG.downloadLink) {
+    e.preventDefault();
+    result.textContent = 'Ссылка на APK ещё не настроена: впиши её в CONFIG.downloadLink в коде страницы.';
+    return;
+  }
+  stats.downloads = (stats.downloads || 0) + 1;
+  localStorage.setItem(KEY, JSON.stringify(stats));
+  document.getElementById('dlNum').textContent = stats.downloads;
+  result.textContent = 'Загрузка началась…';
+}
+const btn1 = document.getElementById('downloadBtn');
+const btn2 = document.getElementById('downloadBtn2');
+btn1.addEventListener('click', e => handleDownload(e, btn1));
+btn2.addEventListener('click', e => handleDownload(e, btn2));
+
+// --- плавное появление блоков ---
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } });
+}, {threshold: .15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
