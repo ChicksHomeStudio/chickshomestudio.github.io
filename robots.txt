@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chickshomestudio.github.io/PolyMore-Sandbox-Version-0.603-Alpha-Test/sitemap.xml
